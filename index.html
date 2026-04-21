@@ -1,0 +1,66 @@
+<!--
+    TYPING GAME LOGIC EXPLANATION
+    =============================
+
+    Issue: The user cannot type incorrect characters.
+    Reason: The input validation logic strictly filters key presses.
+
+    Detailed Breakdown:
+    -------------------
+    1. Event Listener: The code listens for 'keydown' events.
+    
+    2. Target Character Identification:
+       const nextChar = target[typed.length];
+       - The code identifies exactly which character is expected next based on the current length of the 'typed' string.
+
+    3. The Filtering Condition:
+       if (event.key === nextChar) {
+           typed += event.key;
+       } else {
+           errors += 1;
+       }
+       
+       - IF the key pressed matches 'nextChar': The character is added to the 'typed' string.
+       - ELSE (the key is wrong): The 'errors' counter increases, BUT the character is NOT added to the 'typed' string.
+    
+    4. Visual Rendering:
+       document.getElementById("typed").innerText = typed;
+       - Since the wrong character was never added to the 'typed' variable in step 3, it never gets rendered to the screen.
+
+    Summary:
+    This implementation enforces "perfect typing" where the user is physically prevented from progressing until they hit the correct key, rather than allowing mistakes to appear on screen.
+-->
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <h1>Typing Trainer</h1>
+        <div id="controls">
+            <button data-mode="1">Command Sprint</button>
+            <button data-mode="2">Bug Fix Rush</button>
+        </div>
+        <div id="game">
+        <div id="mode"></div>
+        <div id="target"></div> 
+        <div id="typed"></div>
+        </div>
+        <p id="stats"></p>
+        <div id="stats-container">
+            <h2>Stats</h2>
+            <p id="total-rounds">Total Rounds: 0</p>
+            <p id="best-wpm">Best WPM: 0</p>
+            <p id="average-wpm">Average WPM: 0</p>
+            <p id="total-errors">Total Errors: 0</p>
+        </div>
+
+        <div id="history">
+            <h3>Recent Rounds</h3>
+            <ul id="history-list"></ul>
+        </div>
+        <script src="script.js" defer ></script>
+
+        </script>
+    </body>
+</html>
