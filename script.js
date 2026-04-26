@@ -335,12 +335,20 @@ function updateSessionStats(accuracy) {
 document.addEventListener("keydown", function (event) {
     // Toggle mode with backtick
     state.errorFlash = false;
-    if (event.key === "`" || event.key === "~") {
-        state.currentMode = state.currentMode === 1 ? 2 : 1;
+    if (event.key === "`") {
+        state.currentMode === 1 ;
         selectMode();
         reset();
         renderHistory();
         return;
+    } else if ( event.key === "Tab") {
+        event.preventDefault();
+        state.currentMode === 2;
+        selectMode();
+        reset();
+        renderHistory();
+        return;
+
     }
     if (event.ctrlKey && event.key === "Backspace") {
         clearCurrentModeHistory();
