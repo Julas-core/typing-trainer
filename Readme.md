@@ -13,10 +13,10 @@ Developed using raw HTML, CSS, and JavaScript without any framework.
 The application's input processing is optimized not to slow down and
 able to process typing speeds of over 120 WPM without drops.
 ## Technologies Used
-|-------|
-| HTML  | Structure
-| CSS   | Styling
-| JS    | Logic
+|-------|----------|
+| HTML  | Structure|
+| CSS   | Styling  |
+| JS    | Logic    |
 ## Setup Instructions
 No installation necessary, open the project in any modern web browser
 (Chrome, Firefox, Edge, or Safari).
@@ -27,6 +27,7 @@ open index.html
 npx serve .
 ```
 ## Future Features
-- [ ] Multiplayer competition mode
-- [ ] New game modes
+-  Multiplayer competition mode
+-  New game modes
+
 --- Found a bug or have a feature idea? Open an issue or submit a PR. If this helped you, consider leaving a ⭐
